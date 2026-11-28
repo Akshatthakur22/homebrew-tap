@@ -36,9 +36,7 @@ cask "mac-voice" do
   # way: the warning below is expected, standard macOS behavior for any
   # unsigned/unnotarized app, not a MacVoice bug.
   caveats <<~EOS
-    First launch: MacVoice isn't signed with an Apple Developer ID yet, so
-    macOS will flag it as unverified.
-
+    If macOS blocks MacVoice on first launch:
       1. In Finder, right-click MacVoice in #{appdir} → Open → Open Anyway.
          (Or: System Settings → Privacy & Security → Open Anyway.)
       2. If it still won't open:  xattr -cr "#{appdir}/MacVoice.app"
@@ -46,8 +44,6 @@ cask "mac-voice" do
     Permissions (System Settings → Privacy & Security):
       - Microphone
       - Accessibility
-
-    Note: ad-hoc signing means each release has a new signature, so both
-    permissions may need to be re-granted after upgrading.
+    You may need to re-grant these after upgrading.
   EOS
 end
