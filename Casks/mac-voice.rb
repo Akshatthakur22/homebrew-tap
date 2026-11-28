@@ -7,15 +7,14 @@ cask "mac-voice" do
   desc "Local, on-device voice dictation that types with real keystrokes"
   homepage "https://github.com/Akshatthakur22/MacVoice"
 
-  # VERIFY ":tahoe" is a recognized macos symbol in your installed Homebrew
-  # version before relying on this (`brew cask-audit`/`brew install` will
-  # error loudly with "unknown macos requirement" if not - that's a
-  # cask-definition problem, not a Gatekeeper one). It should mean macOS 26,
-  # matching Resources/VoiceTypingApp-Info.plist's LSMinimumSystemVersion.
+  # :tahoe = macOS 26, matching Resources/VoiceTypingApp-Info.plist's
+  # LSMinimumSystemVersion. Confirmed against a real Homebrew install
+  # (7.0.17): the plain symbol form is required now - the ">= :tahoe"
+  # string-comparison form that used to exist is deprecated and warns.
   # The app itself already refuses to launch below macOS 26 with a clear
-  # message either way, so this line is a nicer pre-flight check, not the
-  # only safety net - delete it if your Homebrew doesn't recognize the symbol.
-  depends_on macos: ">= :tahoe"
+  # message either way, so this is a nicer pre-flight check, not the only
+  # safety net.
+  depends_on macos: :tahoe
   depends_on arch: :arm64 # Apple Silicon only - see README
 
   app "MacVoice.app"
