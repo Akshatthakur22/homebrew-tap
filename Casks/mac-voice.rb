@@ -1,6 +1,6 @@
 cask "mac-voice" do
-  version "1.0.0"
-  sha256 "70ae9e237ac1ed20eabcfc0816fbc789f888aedf881bc60d8fd98c4a4fcefab8"
+  version "1.0.1"
+  sha256 "b05fd65846dcfcd30affe27820b57ab103881fc6e28f56377505d16c9b16b24f"
 
   url "https://github.com/Akshatthakur22/MacVoice/releases/download/v#{version}/MacVoice.zip"
   name "MacVoice"
