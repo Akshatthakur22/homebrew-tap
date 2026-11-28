@@ -36,29 +36,18 @@ cask "mac-voice" do
   # way: the warning below is expected, standard macOS behavior for any
   # unsigned/unnotarized app, not a MacVoice bug.
   caveats <<~EOS
-    MacVoice isn't signed with a paid Apple Developer ID yet, so on first
-    launch macOS will say it "cannot be opened" or is from an
-    "unidentified developer." This is normal Gatekeeper behavior for an
-    unsigned app, not a sign anything is wrong.
+    First launch: MacVoice isn't signed with an Apple Developer ID yet, so
+    macOS will flag it as unverified.
 
-    To open it the first time:
-      1. Open #{appdir}, right-click (Control-click) MacVoice, choose "Open".
-      2. Click "Open Anyway" in the dialog that appears.
-         (If you don't see that option immediately, check System Settings →
-         Privacy & Security → scroll down → "Open Anyway" next to MacVoice,
-         then try opening it again.)
+      1. In Finder, right-click MacVoice in #{appdir} → Open → Open Anyway.
+         (Or: System Settings → Privacy & Security → Open Anyway.)
+      2. If it still won't open:  xattr -cr "#{appdir}/MacVoice.app"
 
-    If it still won't open, run this once in Terminal, then try again:
-      xattr -cr "#{appdir}/MacVoice.app"
+    Permissions (System Settings → Privacy & Security):
+      - Microphone
+      - Accessibility
 
-    MacVoice needs two permissions to work:
-      - Microphone:   System Settings → Privacy & Security → Microphone
-      - Accessibility: System Settings → Privacy & Security → Accessibility
-    Enable MacVoice in both.
-
-    IMPORTANT: because MacVoice is ad-hoc signed, EVERY new version has a
-    different, unique signature. macOS ties Microphone/Accessibility grants
-    to that signature, so expect to re-grant both permissions after every
-    `brew upgrade` until MacVoice ships with a real Developer ID signature.
+    Note: ad-hoc signing means each release has a new signature, so both
+    permissions may need to be re-granted after upgrading.
   EOS
 end
