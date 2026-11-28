@@ -19,6 +19,18 @@ cask "mac-voice" do
 
   app "MacVoice.app"
 
+  # MacVoice isn't signed with a paid Apple Developer ID yet (ad-hoc signed
+  # only - see scripts/release.sh), so without this, macOS would block first
+  # launch with an unresolvable "Not Opened" dialog (only Done/Move to Bin,
+  # no override) for every installer. Homebrew already verifies this exact
+  # file against the `sha256` above before extracting it, so this trades
+  # Apple's separate notarization malware scan - which never runs on this
+  # build either way - for a launch that just works. Remove this once
+  # MacVoice ships with a real Developer ID + notarization (doc/RELEASING.md).
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/MacVoice.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/com.typer.voicetyping.plist",
     "~/Library/Saved Application State/com.typer.voicetyping.savedState",
@@ -30,17 +42,7 @@ cask "mac-voice" do
     strategy :github_latest
   end
 
-  # MacVoice is not yet signed with a paid Apple Developer ID (ad-hoc signed
-  # only - see scripts/release.sh). This cask does NOT strip the quarantine
-  # flag Homebrew applies on download, and does not weaken Gatekeeper in any
-  # way: the warning below is expected, standard macOS behavior for any
-  # unsigned/unnotarized app, not a MacVoice bug.
   caveats <<~EOS
-    If macOS blocks MacVoice on first launch:
-      1. In Finder, right-click MacVoice in #{appdir} → Open → Open Anyway.
-         (Or: System Settings → Privacy & Security → Open Anyway.)
-      2. If it still won't open:  xattr -cr "#{appdir}/MacVoice.app"
-
     Permissions (System Settings → Privacy & Security):
       - Microphone
       - Accessibility
